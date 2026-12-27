@@ -1,0 +1,16 @@
+{
+  "name": "Drum Remover",
+  "short_name": "Drum Remover",
+  "description": "Separate drums from your own music, compare the original and drumless backing track, and download audio for practice.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#ff9088",
+  "theme_color": "#ff9088",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

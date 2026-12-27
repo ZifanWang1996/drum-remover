@@ -1,0 +1,968 @@
+{
+  "title": "Drum Remover - Remove Drums from a Song",
+  "description": "Separate drums from your own music, compare the original and drumless backing track, and download audio for practice.",
+  "brandName": "Drum Remover",
+  "domain": "drum-remover.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Drum Remover: Remove Drums from a Song for Free",
+      "description": "Use Drum Remover to separate your song for free, compare the tracks in sync, and download a full-length drumless backing track and isolated drums as WAV files.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Drum Remover",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "659ce4969ab1190d3e67da0b537b204c9c6757b40fe173fca9accab12e44aa2c",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:b50011e1a0a69a6f01239ac090435e642df24eda68609f3b7ffec2274d57af32",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Drum Remover Pricing",
+      "description": "Compare Drum Remover pricing for Free, Practice and Studio. See what each plan includes and what you pay monthly or yearly.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "4e305f176719d34c330e2f84209a8fbbdd0df42113ce71dc0bbbde96c21e0f6b",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:6e04a40d85d2015a6a0e9b02a074aa41703ce48900b989ea2275babbe5ec89f4",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "title": "About Drum Remover",
+      "description": "Meet the independent site for musicians who want to hear a drum part on its own or rehearse over the rest of a song.",
+      "index": false,
+      "canonical": "/about/",
+      "navLabel": "About",
+      "role": "about",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/about/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "71d3f468f7a6cd316caa02fe3473a8f93d77b3f319741ed9f29e5d742b3450dd",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:272fb58644f91b5560f86e45b6ac6b111fa227d26e199b4ed63a164fbde15212",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Drum Remover Contact",
+      "description": "Send a message about track separation, file downloads, billing or privacy.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "9f3521dc10967b22320fae121cbeb979abc406b638e4ed337ce0f5289cd890d6",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:33815b6361d916d503a1e7106c1c9f75833123f1002cd08c129955d1adf7fe6b",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Drum Remover Privacy Policy",
+      "description": "See how the free tool handles your audio and how support and billing information is used.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy Policy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "46aae0f61291c8a84e1bdf8ed34c7d97a1b57ca6d0dfe8424cd5e51ce5024090",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:8fde0ac60339c9d8b7baaaeae21752fcbdfeabc26a6d9b1f9877e42dc3ca1059",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Drum Remover Terms of Use",
+      "description": "Read the terms for using audio, working with separated tracks and buying a subscription.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms of Use",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "83caa0263cbcd70b056fb891d3dc3bef7ab2389f857554506f862cb6018911a8",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:fcfb4b6153446e4e08229e9e3b9b6b30088f262fe38de7813aba4d14a4e1d968",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Drum Remover Cookie Policy",
+      "description": "Understand browser storage and how to clear site data without deleting files you already saved.",
+      "index": false,
+      "canonical": "/https://site.example/cookies/",
+      "navLabel": "Drum Remover Cookie Policy",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "40e55690f8286eea1256f81b6aaebf7f215cdb5477bb750190aa3084b5c805fe",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:379fc8d8ce2e06830ccad81a487d72e6b9fad1cfef627d5f357a47a47dac9a29",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Drum Remover Refund Policy",
+      "description": "Find out how to ask for a refund and what to do if you want to stop a subscription renewal.",
+      "index": false,
+      "canonical": "/https://site.example/refund/",
+      "navLabel": "Drum Remover Refund Policy",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "830910f292f6b491e0198820b26721d36131c3dc31126acae3575ccb47119437",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:6eafdaec83f55634df8878260823ff94e3d6bdf76a94b8451e12c7f105368d62",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Drum Remover",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+    "background": "#ff9088",
+    "surface": "#fff9f8",
+    "text": "#291615",
+    "accent": "#8d192b",
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "",
+    "navigationModel": "",
+    "heroComposition": "",
+    "radiusFamily": "",
+    "buttonGeometry": "",
+    "surfaceTreatment": "",
+    "backgroundTexture": "",
+    "dataDisplay": "",
+    "iconLanguage": "",
+    "sectionSequence": [
+      "tool",
+      "how-it-works",
+      "formats-and-limits",
+      "listen",
+      "practice",
+      "take-it-with-you",
+      "support",
+      "about-the-site",
+      "start"
+    ],
+    "density": "comfortable",
+    "motion": "responsive",
+    "motionMotifs": [
+      "",
+      ""
+    ],
+    "typeScale": 1.32,
+    "headingWeight": 700,
+    "headingCase": "none",
+    "contentMeasure": 80,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#ff9088",
+      "surface": "#fff9f8",
+      "text": "#291615",
+      "accent": "#8d192b",
+      "secondary": "#fce4e1",
+      "gradient": {
+        "angle": 180,
+        "from": "#f1827d",
+        "to": "#dd6c6c"
+      },
+      "font": "'Albert Sans', sans-serif",
+      "headingFont": "'TASA Orbiter', sans-serif"
+    },
+    "variantDefaults": {
+      "tool": ""
+    },
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 0.9,
+        "group": 1,
+        "section": 1
+      },
+      "displayFloorBoost": 1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.85,
+        "distance": 0.7
+      }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Make room for your part",
+      "lede": "Drum Remover turns your song into a drumless backing track you can play along with."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "tool",
+          "variant": "整幅输入先现，同一波形槽从原曲切换到分轨，交付贴着播放条",
+          "source": "tool",
+          "capability": "separate-song"
+        },
+        {
+          "type": "row",
+          "collapse": "stack",
+          "children": [
+            {
+              "type": "prose",
+              "source": "how-it-works",
+              "span": 6
+            },
+            {
+              "type": "prose",
+              "source": "formats-and-limits",
+              "span": 6
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "collapse": "stack",
+          "children": [
+            {
+              "type": "steps",
+              "source": "listen",
+              "span": 6
+            },
+            {
+              "type": "steps",
+              "source": "practice",
+              "span": 6
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "source": "take-it-with-you"
+        },
+        {
+          "type": "group",
+          "children": [
+            {
+              "type": "prose",
+              "source": "support"
+            },
+            {
+              "type": "prose",
+              "source": "about-the-site"
+            },
+            {
+              "type": "faq"
+            }
+          ]
+        },
+        {
+          "type": "actions",
+          "source": "start"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "cards",
+            "variant": "周期切换及订阅方案，推荐 Practice",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "source": "comparison",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "prose",
+            "source": "trust"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/about/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "prose",
+                "source": "method"
+              },
+              {
+                "type": "media",
+                "source": "method"
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "scope"
+          },
+          {
+            "type": "prose",
+            "source": "owner"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "actions",
+            "variant": "实际联系表单 data-shipsite-contact 与发送状态"
+          },
+          {
+            "type": "prose",
+            "source": "audio"
+          },
+          {
+            "type": "prose",
+            "source": "account"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "audio"
+          },
+          {
+            "type": "prose",
+            "source": "records"
+          },
+          {
+            "type": "prose",
+            "source": "requests"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "recordings"
+          },
+          {
+            "type": "prose",
+            "source": "results"
+          },
+          {
+            "type": "prose",
+            "source": "subscriptions"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "purpose"
+          },
+          {
+            "type": "prose",
+            "source": "choices"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "request"
+          },
+          {
+            "type": "prose",
+            "source": "renewal"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "tool",
+            "variant": "整幅输入先现，同一波形槽从原曲切换到分轨，交付贴着播放条",
+            "source": "tool",
+            "capability": "separate-song"
+          },
+          {
+            "type": "row",
+            "collapse": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "how-it-works",
+                "span": 6
+              },
+              {
+                "type": "prose",
+                "source": "formats-and-limits",
+                "span": 6
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "collapse": "stack",
+            "children": [
+              {
+                "type": "steps",
+                "source": "listen",
+                "span": 6
+              },
+              {
+                "type": "steps",
+                "source": "practice",
+                "span": 6
+              }
+            ]
+          },
+          {
+            "type": "steps",
+            "source": "take-it-with-you"
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "prose",
+                "source": "support"
+              },
+              {
+                "type": "prose",
+                "source": "about-the-site"
+              },
+              {
+                "type": "faq"
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "source": "start"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [],
+  "toolSpecs": [
+    {
+      "id": "separate-song",
+      "title": "Separate your song",
+      "jtbd": "Separate a song selected on the device into a drum stem and a drumless backing track in the browser, with synchronized playback and downloadable full-length WAV files.",
+      "inputs": [
+        {
+          "id": "source",
+          "kind": "file",
+          "label": "Choose file",
+          "required": true,
+          "typical": {
+            "kind": "song",
+            "profile": "3–5 minute complete song with vocals and drums; MP3 4–10 MB or WAV 30–55 MB"
+          }
+        },
+        {
+          "id": "tracks",
+          "kind": "select",
+          "label": "Tracks to download",
+          "options": [
+            {
+              "value": "backing",
+              "label": "Drumless backing track"
+            },
+            {
+              "value": "drums",
+              "label": "Drum stem"
+            },
+            {
+              "value": "both",
+              "label": "Both tracks"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "Separated tracks",
+        "description": "本地 HTDemucs 四轨推理后合成非鼓三轨；按真实采样时间对齐原曲、鼓和伴奏，默认听伴奏，导出选择 Both tracks 时同时显示两个下载动作。监听 [data-listen] 与时间滑轨属于播放器状态。最终输出区为 [data-tool-output]。首次模型下载由启动触发，候选 GPU 约 126 MB、处理器约 166 MB，按实选版本显示大小；等待受设备影响。"
+      },
+      "acceptance": [
+        {
+          "id": "both-wavs",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "0:04"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-tool-output]",
+              "attr": "data-state",
+              "value": "success",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "click",
+              "target": "Play"
+            },
+            {
+              "do": "expect-audio"
+            },
+            {
+              "do": "select",
+              "target": "[data-listen]",
+              "value": "original"
+            },
+            {
+              "do": "click",
+              "target": "Pause"
+            },
+            {
+              "do": "select",
+              "target": "#tracks",
+              "value": "both"
+            },
+            {
+              "do": "download",
+              "target": "Download drumless backing track WAV",
+              "type": "wav",
+              "minSeconds": 4
+            },
+            {
+              "do": "download",
+              "target": "Download drum stem WAV",
+              "type": "wav",
+              "minSeconds": 4
+            }
+          ],
+          "files": {
+            "source": {
+              "name": "shipsite-test-music.wav",
+              "mimeType": "audio/wav",
+              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+            }
+          }
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "音频留在浏览器，使用按需加载的 HTDemucs 模型与 ONNX Runtime Web；缓存模型不缓存录音，分析不记录文件名或内容。"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Separate a song selected on the device into a drum stem and a drumless backing track in the browser, with synchronized playback and downloadable full-length WAV files."
+    ],
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "live_payment_keys"
+    ]
+  },
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
+  "demandSelectionHash": "3fe3092deef12c0c1bb7c76c312cf11144b0fd83a57139c7c3dca7e33706113c",
+  "assetPlan": [
+    {
+      "path": "/images/entities/songs-per-batch.svg",
+      "subject": "Songs per batch",
+      "purpose": "",
+      "alt": "Songs per batch",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Songs per batch",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/songs-per-month.svg",
+      "subject": "Songs per month",
+      "purpose": "",
+      "alt": "Songs per month",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Songs per month",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/saved-songs.svg",
+      "subject": "Saved songs",
+      "purpose": "",
+      "alt": "Saved songs",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Saved songs",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/collections.svg",
+      "subject": "Collections",
+      "purpose": "",
+      "alt": "Collections",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Collections",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
+  "recipeCss": ":root{--background:#FF9088;--surface:#FFF9F8;--surface-alt:#FCE4E1;--text:#291615;--accent:#8D192B;--on-accent:#FFFFFF;--line:#805A59;--radius:16px}body{background:var(--background);color:var(--text);font-family:'Albert Sans',sans-serif}h1,h2,h3{font-family:'TASA Orbiter',sans-serif;text-wrap:balance}.ss-tool{background:var(--surface);border-radius:var(--radius)}.ss-drop{border:2px dashed var(--line);background:var(--surface-alt);border-radius:8px}.ss-drop:is(:hover,.drag-over){background:#F7C7C4}.ss-drop:active{background:#EDA9A4}.ss-primary{background:var(--accent);color:var(--on-accent);border-radius:8px}.ss-secondary,select,input:not([type=file],[type=range]),textarea{color:var(--text);background-color:var(--surface);border:2px solid var(--line);border-radius:8px}select{appearance:none}input[type=range]{accent-color:var(--accent)}input[type=range]:hover{accent-color:#741021}input[type=range]:active{accent-color:#510A15}progress{appearance:none;border:0;background:var(--surface-alt);color:var(--accent);border-radius:8px}progress::-webkit-progress-bar{background:var(--surface-alt);border-radius:8px}progress::-webkit-progress-value{background:var(--accent);border-radius:8px}progress::-moz-progress-bar{background:var(--accent);border-radius:8px}.ss-primary:hover{background:#741021}.ss-primary:active{background:#510A15}.ss-secondary:hover,select:hover,input:not([type=file],[type=range]):hover,textarea:hover{background-color:#F7C7C4}.ss-secondary:active,select:active{background:#EDA9A4}[data-playing=true]{background:#FCE4E1;border-color:var(--accent)}[data-playing=true]:hover{background:#F7C7C4}[data-playing=true]:active{background:#EDA9A4}:is(button,a,input,select,summary,textarea):focus-visible{outline:3px solid var(--accent);outline-offset:3px}:disabled,[aria-disabled=true]{opacity:.58}[data-tool-output][data-state=success]{animation:arrive 170ms ease-out}@keyframes arrive{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){[data-tool-output][data-state=success]{animation:none}}.ss-tool-part{overflow-wrap:anywhere}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+    "executableCapabilityIds": [
+      "separate-song"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=TASA+Orbiter:wght@400;700&display=swap"
+  ],
+  "ogImage": null,
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Drum Remover",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Support",
+      "links": [
+        {
+          "label": "About",
+          "href": "/about/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Policies",
+      "links": [
+        {
+          "label": "Privacy Policy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of Use",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookie Policy",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refund Policy",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Use recordings you have permission to process."
+}

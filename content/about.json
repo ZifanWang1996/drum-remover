@@ -1,0 +1,40 @@
+{
+  "title": "About Drum Remover",
+  "description": "Meet the independent site for musicians who want to hear a drum part on its own or rehearse over the rest of a song.",
+  "h1": "About Drum Remover",
+  "heroText": "This site is for musicians learning a drum part by ear or making room to play their own.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "method",
+      "title": "From song to tracks",
+      "body": "The free tool reads the original song on your device and separates it in your browser. You get a drum track and a backing track that can retain vocals, bass and other instruments.",
+      "items": [
+        {
+          "title": "What affects the result",
+          "body": "Dense mixes can leave traces of percussion in the backing track. How long separation takes depends on your device."
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "title": "What stays separate",
+      "body": "This is a separation tool, not an editor for trimming a loop or changing the arrangement. [Try separating a song](/)."
+    },
+    {
+      "id": "owner",
+      "title": "Who runs the site",
+      "body": "Drum Remover is an independent site run by its owner. Use the [contact form](/contact/) to report a problem with a result."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "About Drum Remover",
+    "url": "https://site.example/about/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Drum Remover"
+    }
+  }
+}

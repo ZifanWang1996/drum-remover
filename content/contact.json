@@ -1,0 +1,45 @@
+{
+  "title": "Drum Remover Contact",
+  "description": "Send a message about track separation, file downloads, billing or privacy.",
+  "h1": "Contact Drum Remover",
+  "heroText": "Use the form below to write about a result, a feature you need, a charge or a privacy request.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "audio",
+      "title": "Results and feature requests",
+      "body": "For a problem with [song separation](/), include your browser, device, file type (such as MP3) and what you expected to hear or download.",
+      "items": [
+        {
+          "title": "Request a feature",
+          "body": "Tell us what you were trying to do and what you had to do outside the tool."
+        },
+        {
+          "title": "Music rights",
+          "body": "We cannot grant permission to use someone else's recording."
+        }
+      ]
+    },
+    {
+      "id": "account",
+      "title": "Billing and privacy",
+      "body": "For a charge, give the date and receipt reference. For a [privacy request](/privacy/), describe the information you want us to review.",
+      "items": [
+        {
+          "title": "What to leave out",
+          "body": "Do not send passwords, full card numbers or audio files."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact Drum Remover",
+    "url": "https://site.example/contact/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Drum Remover"
+    }
+  }
+}
