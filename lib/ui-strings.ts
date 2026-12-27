@@ -17,6 +17,11 @@
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
+  backToTool:"Remove drums from a song",questions:"Frequently asked questions",
+ replyEmail:"Reply email",message:"Message",send:"Send message",sending:"Sending…",saved:"Your message has been saved for support.",unsent:"Message not saved. Check your connection and try again.",
+  skipMain: "Skip to content",
+  loadError: "The separation engine could not load. Check your connection and try again.",
+  modelSize: "The first separation downloads the audio model.",
   chooseSong: "Choose your song",
   dropSong: "or drop an audio file here",
   replaceSong: "Replace song",

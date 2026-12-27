@@ -1,3 +1,35 @@
+import {handleShipsiteAuth} from './lib/shipsite-auth.mjs';
+import {handleShipsiteRelay} from './lib/shipsite-relay.mjs';
+const visitors = new Map();
+async function api(request,env){
+ const first = await handleShipsiteAuth(request,env) || await handleShipsiteRelay(request,env);
+ if(first)return first;
+ const url=new URL(request.url), route=url.pathname;
+ const reply=(status)=>Response.json({ok:status===200},{status});
+ if(route==='/api/auth/config')return Response.json({enabled:false,configured:false});
+ if(route==='/api/auth/me')return Response.json({signedIn:false});
+ if(!['/api/_site/contact','/api/_site/events'].includes(route))return reply(404);
+ if(request.method!=='POST'||(request.headers.get('origin')||url.origin)!==url.origin)return reply(403);
+ const text=await request.text(); if(text.length>16000)return reply(413);
+ let data; try{data=JSON.parse(text)}catch{return reply(400)}
+ if(!data)return reply(400);
+ const id=crypto.randomUUID().replaceAll('-','').slice(0,16),now=new Date().toISOString();
+ const probe=request.headers.get('x-shipsite-qa-visit');
+ if(route.endsWith('contact')){
+ const {email,message,name=''}=data;
+ if(typeof email!=='string'||!/^\S+@\S+\.\S+$/.test(email)||typeof message!=='string'||!message.trim())return reply(400);
+ const visitor=(env.SHIPSITE_ENVIRONMENT==='preview'&&probe)||request.headers.get('cf-connecting-ip');
+ for(const [key,val] of visitors)if(val.until<Date.now())visitors.delete(key);
+ const bucket=visitors.get(visitor)||{until:Date.now()+60000,count:0}; visitors.set(visitor,bucket); if(++bucket.count>6)return reply(429);
+ await env.DB.prepare('INSERT INTO shipsite_contact_messages(id,path,payload,created_at) VALUES(?,?,?,?)').bind('msg_'+id,'/contact/',JSON.stringify({name,email,message}),now).run();
+ }else{
+ if(!/^(page_view|visit|task_start|task_complete|task_error|download|export|sign_in|price_view|feedback|tool_use|result_view|cta_click|pageview)$/.test(data.name))return reply(400);
+ const props=Object.fromEntries(Object.entries(data.props||{}).filter(([k,v])=>/^(site_version_id|probe|retry|tool|operation|capability|reason|error|step|stage|format|source|placement|path|moment|variant|experiment|offer|product|plan|where|utm_(source|medium|campaign|content))$/.test(k)&&['number','boolean','string'].includes(typeof v)&&String(v).length<=120));
+ if(probe||request.headers.get('x-shipsite-probe')==='1')props.probe=1;
+ await env.DB.prepare('INSERT INTO shipsite_events(id,name,path,props,occurred_at) VALUES(?,?,?,?,?)').bind('evt_'+id,data.name,String(data.path||'/').split(/[?#]/)[0],JSON.stringify(props),now).run();
+ }
+ return reply(200);
+}
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
@@ -160,6 +192,7 @@ export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    if(new URL(request.url).pathname.startsWith('/api/')) return api(request,env);
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
