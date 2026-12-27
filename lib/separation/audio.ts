@@ -1,4 +1,4 @@
-import type { Stereo } from './wasm';
+import type { Progress, Stereo } from './wasm';
 
 export const sampleRate = 44100;
 
@@ -16,12 +16,12 @@ export async function decodeSong(file: File, maxSeconds: number): Promise<Stereo
 export type Stems = { drums: Stereo; backing: Stereo };
 export type EngineProgress = {
   kind: 'progress';
-  stage: 'download' | 'initialize' | 'separate';
+  stage: Parameters<Progress>[0];
   fraction: number;
   segment?: number;
   segments?: number;
 };
-type WorkerResult = EngineProgress | { kind: 'success'; result: Stems } | { kind: 'error' };
+type WorkerResult = EngineProgress | { kind: 'success'; result: Stems } | { kind: 'error'; code: string };
 
 export function createSeparator() {
   const worker = new Worker('/inference/separate.js', { type: 'module' });
@@ -53,7 +53,7 @@ export function createSeparator() {
           const data = event.data;
           if (data.kind === 'progress') { restartTimeout(); onProgress(data); }
           else if (data.kind === 'success') { finish(); resolve(data.result); }
-          else failed();
+          else rejectWith(new Error(data.code));
         }
         pending = rejectWith;
         worker.addEventListener('message', message);

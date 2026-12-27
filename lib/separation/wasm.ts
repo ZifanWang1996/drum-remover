@@ -8,44 +8,87 @@ const size = 343980;
 const overlap = Math.floor(size / 4);
 const stride = size - overlap;
 
-export type Progress = (stage: 'download' | 'initialize' | 'separate', fraction: number, segment?: number, segments?: number) => void;
+export type Progress = (stage: 'cache' | 'verify' | 'store' | 'retry' | 'download' | 'initialize' | 'separate', fraction: number, segment?: number, segments?: number) => void;
 export type Stereo = [Float32Array<ArrayBuffer>, Float32Array<ArrayBuffer>];
 
-async function load(progress: Progress) {
-  const cache = await caches.open('drum-remover-models-v1').catch(() => null);
-  const cached = await cache?.match(modelUrl).catch(() => undefined);
-  let buffer: ArrayBuffer;
-  if (cached) {
-    buffer = await cached.arrayBuffer();
-  } else {
-    const response = await fetch(modelUrl, { referrerPolicy: 'no-referrer' });
-    if (!response.ok || !response.body) throw new Error('model-download');
+async function download(progress: Progress, attempt: number) {
+  const controller = new AbortController();
+  let timer: ReturnType<typeof setTimeout>;
+  function watch() {
+    clearTimeout(timer);
+    timer = setTimeout(() => controller.abort(), 20000);
+  }
+  let offset = 0, last = 0;
+  progress('download', 0, attempt, 3);
+  watch();
+  try {
+    const response = await fetch(modelUrl, { signal: controller.signal, cache: 'no-store', referrerPolicy: 'no-referrer' });
+    if (!response.ok || !response.body) throw new Error(`HTTP ${response.status}`);
     const reader = response.body.getReader();
     const incoming = new Uint8Array(bytes);
-    let offset = 0;
     try {
       while (true) {
         const data = await reader.read();
         if (data.done) break;
+        if (!data.value.byteLength) continue;
+        watch();
         incoming.set(data.value, offset);
         offset += data.value.byteLength;
-        progress('download', offset / bytes);
+        if (performance.now() - last >= 120 || offset === bytes) {
+          last = performance.now();
+          progress('download', offset / bytes, attempt, 3);
+        }
       }
-    } finally {
-      await reader.cancel().catch(() => {});
-    }
-    if (offset !== bytes) throw new Error('model-truncated');
-    buffer = incoming.buffer;
+    } finally { reader.releaseLock(); }
+    if (offset !== bytes) throw new Error('truncated');
+    return incoming.buffer;
+  } catch (error) {
+    console.warn('Model transfer', attempt, offset, controller.signal.aborted ? 'stalled' : String(error));
+    throw new Error(controller.signal.aborted ? 'model-stalled' : 'model-download');
+  } finally {
+    clearTimeout(timer!);
+    controller.abort();
   }
-  progress('initialize', 0);
+}
+
+async function verified(buffer: ArrayBuffer, progress: Progress) {
+  progress('verify', 0);
   const actual = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', buffer)), n => n.toString(16).padStart(2, '0')).join('');
-  if (actual !== digest || buffer.byteLength !== bytes) {
+  return actual === digest && buffer.byteLength === bytes;
+}
+
+async function model(progress: Progress) {
+  progress('cache', 0);
+  const cache = await globalThis.caches?.open('drum-remover-models-v1').catch(() => undefined);
+  const cached = await cache?.match(modelUrl).catch(() => undefined);
+  if (cached) {
+    const data = await cached.arrayBuffer().catch(() => null);
+    if (data && await verified(data, progress)) { console.info('Verified model cache hit', data.byteLength); return data; }
     await cache?.delete(modelUrl).catch(() => {});
-    throw new Error('model-integrity');
   }
-  progress('initialize', 0.5);
-  if (!cached && cache) void cache.put(modelUrl, new Response(buffer)).catch(() => {});
-  ort.env.wasm.wasmPaths = '/inference/';
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const buffer = await download(progress, attempt);
+      console.info('Model downloaded', buffer.byteLength);
+      if (!await verified(buffer, progress)) throw new Error('model-integrity');
+      if (cache) {
+        progress('store', 0);
+        try { await cache.put(modelUrl, new Response(buffer)); console.info('Model cached', buffer.byteLength); }
+        catch { console.warn('Model cache write unavailable'); }
+      }
+      return buffer;
+    } catch (error) {
+      if (attempt >= 3) throw error;
+      progress('retry', 0, attempt + 1, 3);
+      await new Promise(resolve => setTimeout(resolve, 1000 * 2 ** (attempt - 1)));
+    }
+  }
+}
+
+async function load(progress: Progress) {
+  const buffer = await model(progress);
+  progress('initialize', 0);
+  ort.env.wasm.wasmPaths = new URL('/inference/', self.location.href).href;
   ort.env.wasm.numThreads = globalThis.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 1) : 1;
   const session = await ort.InferenceSession.create(buffer, { executionProviders: ['wasm'], graphOptimizationLevel: 'disabled', enableCpuMemArena: false, enableMemPattern: false });
   progress('initialize', 1);
