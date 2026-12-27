@@ -24,7 +24,7 @@ export type EngineProgress = {
 type WorkerResult = EngineProgress | { kind: 'success'; result: Stems } | { kind: 'error' };
 
 export function createSeparator() {
-  const worker = new Worker(new URL('./worker.ts', import.meta.url));
+  const worker = new Worker('/inference/separate.js', { type: 'module' });
   let pending: ((error: Error) => void) | undefined;
   let closed = false;
   return {

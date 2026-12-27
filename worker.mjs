@@ -23,8 +23,8 @@ async function api(request,env){
  const bucket=visitors.get(visitor)||{until:Date.now()+60000,count:0}; visitors.set(visitor,bucket); if(++bucket.count>6)return reply(429);
  await env.DB.prepare('INSERT INTO shipsite_contact_messages(id,path,payload,created_at) VALUES(?,?,?,?)').bind('msg_'+id,'/contact/',JSON.stringify({name,email,message}),now).run();
  }else{
- if(!/^(page_view|visit|task_start|task_complete|task_error|download|export|sign_in|price_view|feedback|tool_use|result_view|cta_click|pageview)$/.test(data.name))return reply(400);
- const props=Object.fromEntries(Object.entries(data.props||{}).filter(([k,v])=>/^(site_version_id|probe|retry|tool|operation|capability|reason|error|step|stage|format|source|placement|path|moment|variant|experiment|offer|product|plan|where|utm_(source|medium|campaign|content))$/.test(k)&&['number','boolean','string'].includes(typeof v)&&String(v).length<=120));
+ if(!/^(page_view|visit|file_selected|file_ready|stylesheet_error|stylesheet_recovered|task_start|task_complete|task_error|download|export|sign_in|price_view|feedback|tool_use|result_view|cta_click|pageview)$/.test(data.name))return reply(400);
+ const props=Object.fromEntries(Object.entries(data.props||{}).filter(([k,v])=>/^(site_version_id|probe|entrance|ref|sample|demo|offer_id|plan_id|retry|tool|operation|capability|reason|error|step|stage|format|source|placement|path|moment|variant|experiment|offer|product|plan|where|utm_(source|medium|campaign|content))$/.test(k)&&['number','boolean','string'].includes(typeof v)&&String(v).length<=120));
  if(probe||request.headers.get('x-shipsite-probe')==='1')props.probe=1;
  await env.DB.prepare('INSERT INTO shipsite_events(id,name,path,props,occurred_at) VALUES(?,?,?,?,?)').bind('evt_'+id,data.name,String(data.path||'/').split(/[?#]/)[0],JSON.stringify(props),now).run();
  }
@@ -197,6 +197,12 @@ export default {
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
+    // Allow threaded local inference on the separator and its module workers.
+    const assetPath = new URL(request.url).pathname;
+    if (assetPath === '/' || assetPath.startsWith('/inference/')) {
+      headers.set('Cross-Origin-Opener-Policy', 'same-origin');
+      headers.set('Cross-Origin-Embedder-Policy', 'require-corp');
+    }
     // The assets layer answers a miss (404) with no Content-Type header at
     // all. Paired with the nosniff header this worker always sets, firefox
     // reports any such script/style miss as `blocked due to MIME type ("")

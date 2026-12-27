@@ -13,3 +13,7 @@ for (const [file, expected] of Object.entries(assets)) {
   if (createHash('sha256').update(data).digest('hex') !== expected) throw new Error(`Unexpected ONNX Runtime asset: ${file}`);
   await writeFile(new URL(file, output), data);
 }
+
+// Next's static exporter copies URL assets verbatim, including TypeScript.
+import { build } from 'esbuild';
+await build({ entryPoints: ['lib/separation/worker.ts'], bundle: true, format: 'esm', target: 'es2022', outfile: 'dist/inference/separate.js' });

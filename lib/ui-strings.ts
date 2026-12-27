@@ -21,7 +21,7 @@ const primary = {
  replyEmail:"Reply email",message:"Message",send:"Send message",sending:"Sending…",saved:"Your message has been saved for support.",unsent:"Message not saved. Check your connection and try again.",
   skipMain: "Skip to content",
   loadError: "The separation engine could not load. Check your connection and try again.",
-  modelSize: "The first separation downloads the audio model.",
+  modelSize: "First use downloads a 166 MB audio model.",
   chooseSong: "Choose your song",
   dropSong: "or drop an audio file here",
   replaceSong: "Replace song",

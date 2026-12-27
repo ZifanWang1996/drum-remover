@@ -43,10 +43,13 @@ async function load(progress: Progress) {
     await cache?.delete(modelUrl).catch(() => {});
     throw new Error('model-integrity');
   }
+  progress('initialize', 0.5);
   if (!cached && cache) void cache.put(modelUrl, new Response(buffer)).catch(() => {});
   ort.env.wasm.wasmPaths = '/inference/';
   ort.env.wasm.numThreads = globalThis.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 1) : 1;
-  return ort.InferenceSession.create(buffer, { executionProviders: ['wasm'], graphOptimizationLevel: 'all' });
+  const session = await ort.InferenceSession.create(buffer, { executionProviders: ['wasm'], graphOptimizationLevel: 'disabled', enableCpuMemArena: false, enableMemPattern: false });
+  progress('initialize', 1);
+  return session;
 }
 
 let sessionPromise: Promise<ort.InferenceSession> | undefined;
