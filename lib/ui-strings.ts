@@ -20,6 +20,10 @@ const primary = {
   backToTool:"Remove drums from a song",questions:"Frequently asked questions",
  replyEmail:"Reply email",message:"Message",send:"Send message",sending:"Sending…",saved:"Your message has been saved for support.",unsent:"Message not saved. Check your connection and try again.",
   skipMain: "Skip to content",
+  cache: 'Checking the model cache',verify:'Verifying model integrity',store:'Caching verified model',retry:'Download interrupted. Retrying',
+  scriptError:'The worker script could not load. Check your connection and try again.',
+  wasmError:'The WebAssembly engine could not initialize. Check your connection and try again.',
+  exportError:'WAV creation failed. Your song is still selected. Try again.',
   loadError: "The separation engine could not load. Check your connection and try again.",
   modelSize: "First use downloads a 166 MB audio model.",
   chooseSong: "Choose your song",
@@ -50,7 +54,7 @@ const primary = {
   stop: "Cancel separation",
   separated: "Your tracks are ready",
   invalidAudio: "This file could not be read as audio. Try another file or export the song as WAV.",
-  engineError: "Separation stopped before it finished. Try again or try a shorter song.",
+  engineError: "Separation stopped before it finished. Your song is still selected. Try again.",
   durationError: "This song is too long to process in this tab. Try a shorter edit.",
 } satisfies Record<string, string>;
 

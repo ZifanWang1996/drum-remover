@@ -52,8 +52,14 @@ export function TrackPreview({ urls, peaks, seconds, labels }: {
 
   return (
     <div className="dr-preview">
-      <div className="dr-listen" role="group" aria-label={labels.compare}>
-        {tracks.map(value => <button type="button" className="ss-secondary" key={value} data-listen={value} aria-pressed={track === value} onClick={() => changeTrack(value)}>{labels[value]}</button>)}
+      <div className="dr-listen" role="radiogroup" aria-label={labels.compare}>
+        {tracks.map(value => (
+          <label key={value} className="ss-secondary">
+            <input type="radio" name="listen" data-listen={value} value={value}
+              checked={track === value} onChange={() => changeTrack(value)} />
+            {labels[value]}
+          </label>
+        ))}
       </div>
       <svg className="dr-wave" viewBox="0 0 600 72" preserveAspectRatio="none" aria-hidden="true">
         {peaks[track].map((peak, index, array) => {
