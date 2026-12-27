@@ -44,7 +44,7 @@ export function Separator({t}:{t:UiStrings}){
  <div onDragOver={e=>{e.preventDefault();drag(true)}} onDragLeave={()=>drag(false)} onDrop={e=>{e.preventDefault();drag(false);select(e.dataTransfer.files[0])}}>
  <Dropzone over={over} choose={file?t.replaceSong:t.chooseSong} file={<input type="file" ref={input} accept="audio/*" id="source" data-tool-input="source" aria-label={t.chooseSong} onChange={e=>{select(e.target.files?.[0]);e.target.value=''}}/>}>{file?.name||t.dropSong}</Dropzone></div>
  <p className="ss-hint">{file?t.modelSize:t.songFormats}</p>
- <details open={!!result || undefined}><summary>{t.moreOptions}</summary><label>{t.downloadTracks}<select id="tracks" data-tool-input="tracks" value={tracks} onChange={e=>setTracks(e.target.value)}><option value="both">{t.bothTracks}</option><option value="backing">{t.backing}</option><option value="drums">{t.drums}</option></select></label></details>
+ <details open={!!result || undefined}><summary>{t.moreOptions}</summary><div className="ss-cluster"><label htmlFor="tracks">{t.downloadTracks}</label><select id="tracks" data-tool-input="tracks" value={tracks} onChange={e=>setTracks(e.target.value)}><option value="both">{t.bothTracks}</option><option value="backing">{t.backing}</option><option value="drums">{t.drums}</option></select></div></details>
  <PrimaryAction data-tool-primary="" aria-disabled={!file} onClick={start}>{busy?t.stop:file?t.removeDrums:t.needSong}</PrimaryAction>
  {busy&&<div role="status">{stage} {pct}%<progress aria-label={stage} max={100} value={pct}/></div>}
  {error&&<p role="alert">{error}</p>}
