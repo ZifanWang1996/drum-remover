@@ -1,0 +1,238 @@
+{
+  "title": "Drum Remover: Remove Drums from a Song for Free",
+  "description": "Use Drum Remover to separate your song for free, compare the tracks in sync, and download a full-length drumless backing track and isolated drums as WAV files.",
+  "h1": "Drum Remover for Songs",
+  "heroText": "Drum Remover turns your song into a drumless backing track you can play along with. Process one song at a time for free, without signing in.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Separate your song",
+      "body": "Choose a song from your device. Keep this tab open while it prepares your tracks; processing time depends on your device."
+    },
+    {
+      "id": "how-it-works",
+      "title": "Where the drums go",
+      "body": "Stem separation estimates individual parts from a finished mix. The tool puts the estimated percussion into a drum stem and combines the remaining parts, such as vocals, bass, and guitars, into the accompaniment.",
+      "items": [
+        {
+          "title": "Why EQ differs",
+          "body": "Turning down the low end can quiet the kick, but it also thins the bass guitar. Turning down the high end can dull cymbals along with the consonants in a vocal."
+        },
+        {
+          "title": "Why no upload is needed",
+          "body": "Separation runs in your browser without uploading your recording. For an example of this approach, see [an open-source browser separation project](https://github.com/timcsy/demucs-web) (read December 11, 2026). See our [privacy policy](/privacy/)."
+        },
+        {
+          "title": "When another tool fits",
+          "body": "[Vocal Remover’s splitter](https://vocalremover.org/splitter-ai) lets you rebalance individual instrument levels (read December 11, 2026). Choose it if you need to bring up the bass or turn down the vocals separately."
+        }
+      ]
+    },
+    {
+      "id": "formats-and-limits",
+      "title": "Files you can use",
+      "body": "Start with a local audio file your browser can read. Both downloads are full-length WAV files.",
+      "items": [
+        {
+          "title": "Pick the cleaner copy",
+          "body": "If you have several copies of the same take, listen for clipping, crowd noise, or heavy distortion before choosing. A clean copy gives the separator fewer competing sounds to sort through."
+        },
+        {
+          "title": "Check the file itself",
+          "body": "If a file won't open, try it in your usual audio player. Renaming a file extension doesn't convert the recording. Use a playable local copy, rather than pasting a streaming link."
+        },
+        {
+          "title": "Give long recordings room",
+          "body": "If your browser runs out of memory, try closing other tabs or use a computer with more available memory. For a long rehearsal recording, you can trim a copy to the song you need before trying again."
+        },
+        {
+          "title": "Keep access simple",
+          "body": "Use a recording you have permission to process. The [terms of use](/terms/) explain acceptable use; a new file does not give you new rights to the recording or the song."
+        }
+      ]
+    },
+    {
+      "id": "listen",
+      "title": "Check the hardest passage",
+      "body": "Use synchronized playback to compare the original song and the results at the same point. Start with a dense chorus, not a quiet intro where the drummer hasn't come in.",
+      "steps": [
+        {
+          "title": "Find a reference hit",
+          "body": "Pick a snare accent or short fill you can clearly hear in the mix. Notice the sound immediately before and after it, such as a sung syllable or a guitar chord."
+        },
+        {
+          "title": "Listen past the hit",
+          "body": "On the accompaniment, check whether that syllable or chord still sounds natural. A snare and a consonant can overlap closely enough that reducing one also softens the other."
+        },
+        {
+          "title": "Check the decay",
+          "body": "Listen for a cymbal tail after a loud crash. A little wash can remain in the backing even when the initial strike is much quieter. Judge it at the level you'll actually rehearse with."
+        },
+        {
+          "title": "Check the other direction",
+          "body": "On the isolated drum track, listen during a pause in the groove. A trace of the melody in that gap is easier to notice than it would be under a busy pattern."
+        },
+        {
+          "title": "Decide by the purpose",
+          "body": "If a faint artifact disappears under your playing and the song cues are intact, that take may work for rehearsal. For a recording you intend to share, listen again without your kit covering the backing."
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Rehearse a real transition",
+      "body": "Try this with the last two bars of a verse into the chorus. The goal is to land the first chorus beat with the band, rather than to memorize every stroke of a fill.",
+      "steps": [
+        {
+          "title": "Count the entry",
+          "body": "Listen for the lyric or chord change that tells you the verse is ending. Say the count aloud on the way in so your cue comes from the arrangement rather than a guess."
+        },
+        {
+          "title": "Map the fill",
+          "body": "Use the isolated take to tell which accents fall on the beat and which lead into it. Tap the rhythm on one surface first, then move it around the kit."
+        },
+        {
+          "title": "Play a plain version",
+          "body": "On the backing, keep your usual groove through the transition and leave the fill out. Check whether your first chorus hit lands with the bass. If it doesn't, fix the timing before adding notes."
+        },
+        {
+          "title": "Add one accent",
+          "body": "Put back just one stroke before the change. If your next downbeat still lines up, add the rest a little at a time. You can keep the simpler version if it suits the arrangement."
+        },
+        {
+          "title": "Start farther back",
+          "body": "Once the short passage feels settled, start at the beginning of the verse. Entering the fill after a longer stretch tests whether you can keep the count without relying on the practice start point."
+        }
+      ]
+    },
+    {
+      "id": "take-it-with-you",
+      "title": "Set up outside the browser",
+      "body": "A rehearsal player and a recording project need different preparations. Decide whether you're bringing one backing file to practice or lining up references for a new drum take.",
+      "items": [
+        {
+          "title": "Check the rehearsal device",
+          "body": "Open the saved accompaniment on the device you'll take to rehearsal. Jump near the end and let the last chord ring out. That checks the actual copy you'll use, not the browser preview."
+        },
+        {
+          "title": "Keep the pair together",
+          "body": "Put the two files in one song folder and label them with the take or version. A live version and a studio version can have nearly identical names even when their song structures differ."
+        },
+        {
+          "title": "Align from the beginning",
+          "body": "When importing both tracks into an editor, put them at the same start time. Keep any opening silence until you have checked alignment; trimming just one file can shift it against the other."
+        },
+        {
+          "title": "Monitor the right track",
+          "body": "When recording your part, send the accompaniment to your headphones and keep the isolated take muted except when you need a reference. That way you hear your own timing against the band."
+        },
+        {
+          "title": "Check your count-in",
+          "body": "If you need a count before the first note, add it in your recording project or count in yourself. Leave enough lead time to get both hands back to the kit."
+        }
+      ]
+    },
+    {
+      "id": "support",
+      "title": "If a job fails",
+      "body": "If the same job fails again, use the [contact form](/contact/) and include your device, browser, the file format, and what happened just before the failure.",
+      "items": [
+        {
+          "title": "File opens, job stops",
+          "body": "Note the last stage you saw. A failure while getting the page ready gives a different clue from one after the song starts processing. Include the exact error text if there is one."
+        },
+        {
+          "title": "Result plays, copy won't open",
+          "body": "Check whether your browser finished saving the file and whether the saved copy has a nonzero size. If it plays on one device but not another, report which player could not open it."
+        },
+        {
+          "title": "One song or every song",
+          "body": "Try a short recording you can use as a test. If it works while the first file fails, mention the difference. You don't need to attach the recording to describe the problem."
+        }
+      ]
+    },
+    {
+      "id": "about-the-site",
+      "title": "Who runs this site",
+      "body": "Drum Remover is an independent site run by its owner. Read [about the tool](/about/) for its purpose, or see [plans and pricing](/pricing/) for options to prepare songs in batches and organize practice sets."
+    },
+    {
+      "id": "start",
+      "title": "Make room for your part",
+      "body": "Start with the song you want to play next."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does removing the drums change the tempo?",
+      "answer": "No. Separation changes which sounds are heard, not how fast the song plays. If the drummer speeds up in the bridge or the song slows down at the end, those timing changes remain in the backing."
+    },
+    {
+      "question": "Can I practice to a click with the backing track?",
+      "answer": "Yes. Use a separate metronome and match it to a steady passage. If the band changes pace, a fixed click may drift out of step; use the bass or rhythm guitar as your timing reference instead."
+    },
+    {
+      "question": "Will I get a written transcription of the part?",
+      "answer": "No. The result is audio. If you're working out a part by ear, write the beats and rests down yourself as you listen; a quiet ghost note may be easier to hear at some points than others."
+    },
+    {
+      "question": "What if I already have the original multitrack session?",
+      "answer": "Mute the drum tracks in that session and export the rest. When the tracks are already separate, you don't need to estimate the parts from a mixed recording. Check any room microphones for drum spill before exporting."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Drum Remover",
+        "url": "https://drum-remover.zifanwang96.workers.dev/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": 0,
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does removing the drums change the tempo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Separation changes which sounds are heard, not how fast the song plays. If the drummer speeds up in the bridge or the song slows down at the end, those timing changes remain in the backing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I practice to a click with the backing track?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Use a separate metronome and match it to a steady passage. If the band changes pace, a fixed click may drift out of step; use the bass or rhythm guitar as your timing reference instead."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will I get a written transcription of the part?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The result is audio. If you're working out a part by ear, write the beats and rests down yourself as you listen; a quiet ghost note may be easier to hear at some points than others."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if I already have the original multitrack session?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Mute the drum tracks in that session and export the rest. When the tracks are already separate, you don't need to estimate the parts from a mixed recording. Check any room microphones for drum spill before exporting."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

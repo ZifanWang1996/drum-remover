@@ -1,0 +1,9 @@
+{
+  "available": [
+    "/images/entities/songs-per-batch.svg",
+    "/images/entities/songs-per-month.svg",
+    "/images/entities/saved-songs.svg",
+    "/images/entities/collections.svg"
+  ],
+  "missing": []
+}
