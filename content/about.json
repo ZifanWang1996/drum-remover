@@ -31,7 +31,7 @@
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "About Drum Remover",
-    "url": "https://site.example/about/",
+    "url": "https://drum-remover.zifanwang96.workers.dev/about/",
     "publisher": {
       "@type": "Organization",
       "name": "Drum Remover"

@@ -187,7 +187,7 @@
       {
         "@type": "SoftwareApplication",
         "name": "Drum Remover",
-        "url": "https://site.example/",
+        "url": "https://drum-remover.zifanwang96.workers.dev/",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Web browser",
         "offers": {
