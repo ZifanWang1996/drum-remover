@@ -140,6 +140,7 @@ function wrangler(source) {
 }
 
 function safePath(path) {
+  if (path === '/') return true;
   return typeof path === 'string' && /^\/[A-Za-z0-9_@.\/-]+$/.test(path) && !path.includes('//') && !path.split('/').some(p => p === '.' || p === '..') && !/^\/api(?:\/|$)/i.test(path);
 }
 function locationLabel(path) {
@@ -366,7 +367,7 @@ async function checkInference(get, assets) {
   for (const path of scripts) {
     const text = (await get(path)).toString('utf8');
     if (text.includes('/inference/separate.js')) reference = true;
-    for (const match of text.matchAll(/['"`](/inference/[^'"`\s]+)['"`]/g)) {
+    for (const match of text.matchAll(/['"`]([/]inference[/][^'"`\s]+)['"`]/g)) {
       requireCheck(['/inference/separate.js', ...Object.keys(runtime).map(name => '/inference/' + name)].includes(match[1]), `${locationLabel(path)}: unexpected inference resource path`);
     }
   }
